@@ -10,6 +10,7 @@ import './ArticlePages.css'
 import { AccommodationPage, EducationLoanPage, HowToApplyPage, WhyStudyAbroadPage } from './GuidePages.jsx'
 import { AboutPage, ArticleBody, CountriesHub, CountryDetail, ServiceDetail, ServicesHub, TestimonialPage } from './SitePages.jsx'
 import { blogPosts, company, newsPosts, offices, testimonials } from './content/siteContent.js'
+import { scrollToPosition } from './lib/smoothScroll.js'
 
 const posts = blogPosts
 const officeMapLocations = {
@@ -232,7 +233,7 @@ export default function Pages() {
     // A link with a #section (e.g. "Browse courses" → #courses) lands on that section; otherwise start at the top.
     const id = location.hash.slice(1)
     if (!id) {
-      window.scrollTo({ top: 0, behavior: 'instant' })
+      scrollToPosition(0)
       return undefined
     }
     const frame = window.requestAnimationFrame(() => {
@@ -240,7 +241,7 @@ export default function Pages() {
       // Scroll only the window (scrollIntoView would also scroll overflow-hidden wrappers).
       const headerOffset = 96
       const top = target ? target.getBoundingClientRect().top + window.scrollY - headerOffset : 0
-      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' })
+      scrollToPosition(top)
     })
     return () => window.cancelAnimationFrame(frame)
   }, [location.pathname, location.hash])

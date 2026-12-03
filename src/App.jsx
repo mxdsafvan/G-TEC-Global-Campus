@@ -7,6 +7,7 @@ import ImageWithFallback from './ImageWithFallback.jsx'
 import StudyAreaScroll from './StudyAreaScroll.jsx'
 import { studyAreas } from './studyAreas.js'
 import EnquiryPopup from './EnquiryForm.jsx'
+import { scrollToPosition } from './lib/smoothScroll.js'
 const TestimonialGlobe = lazy(() => import('./TestimonialGlobe.jsx'))
 import './App.css'
 
@@ -415,8 +416,8 @@ function App() {
 
   useLayoutEffect(() => {
     if (location.hash) return
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-  }, [location.pathname])
+    scrollToPosition(0)
+  }, [location.pathname, location.hash])
 
   // Slide the blue pill under the header item for the current page.
   useLayoutEffect(() => {

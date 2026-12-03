@@ -20,3 +20,12 @@ export function initSmoothScroll() {
 
 export const stopSmoothScroll = () => lenis?.stop()
 export const startSmoothScroll = () => lenis?.start()
+
+export function scrollToPosition(top) {
+  const position = Math.max(0, top)
+  if (lenis) {
+    lenis.scrollTo(position, { immediate: true, force: true })
+    return
+  }
+  window.scrollTo({ top: position, left: 0, behavior: 'instant' })
+}

@@ -2551,9 +2551,9 @@
     gap:9px;
     padding:0 16px;
     border-radius:8px;
-    background:linear-gradient(135deg,#3b1a43 0%,#210d29 100%);
+    background:#111827;
     color:#fff;
-    box-shadow:0 4px 12px rgba(40,12,48,.2);
+    box-shadow:0 4px 12px rgba(10,15,25,.2);
     font-size:13px;
     font-weight:700;
     letter-spacing:0;
@@ -2569,8 +2569,8 @@
   }
   .header.is-scrolled .guidance-button:hover,
   .header .guidance-button:hover {
-    background:linear-gradient(135deg,#51245c 0%,#32133b 100%);
-    box-shadow:0 6px 16px rgba(40,12,48,.24);
+    background:#3a404b;
+    box-shadow:0 6px 16px rgba(10,15,25,.24);
   }
 }
 
