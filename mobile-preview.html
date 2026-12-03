@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Dev-only phone preview: open http://localhost:<port>/mobile-preview.html (e.g. in VS Code's Simple Browser).
+     Not part of the production build (Vite only builds index.html). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mobile preview</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px; background: #1f2430; color: #e5e7eb; font: 14px system-ui, sans-serif; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+    .bar button, .bar input { border: 1px solid #3b4252; border-radius: 999px; padding: 7px 14px; background: #2b3140; color: inherit; font: inherit; cursor: pointer; }
+    .bar button.on { background: #e5e7eb; color: #111827; }
+    .bar input { width: 220px; cursor: text; }
+    .phone { flex: none; padding: 12px; border-radius: 44px; background: #0b0d12; box-shadow: 0 30px 80px rgba(0,0,0,.5), inset 0 0 0 2px #333a48; }
+    iframe { display: block; border: 0; border-radius: 32px; background: #fff; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <button data-w="375" data-h="667">iPhone SE</button>
+    <button data-w="390" data-h="844" class="on">iPhone 14</button>
+    <button data-w="412" data-h="915">Android</button>
+    <button data-w="768" data-h="1024">Tablet</button>
+    <input id="path" value="/" aria-label="Page path" />
+    <button id="go">Go</button>
+    <button id="reload">Reload</button>
+  </div>
+  <div class="phone"><iframe id="screen" src="/" width="390" height="844" title="Site at phone size"></iframe></div>
+  <script>
+    const frame = document.getElementById('screen')
+    const path = document.getElementById('path')
+    document.querySelectorAll('[data-w]').forEach((button) => button.addEventListener('click', () => {
+      document.querySelectorAll('[data-w]').forEach((b) => b.classList.toggle('on', b === button))
+      frame.width = button.dataset.w
+      frame.height = Math.min(+button.dataset.h, window.innerHeight - 110)
+    }))
+    frame.height = Math.min(844, window.innerHeight - 110)
+    const go = () => { frame.src = path.value.startsWith('/') ? path.value : '/' + path.value }
+    document.getElementById('go').addEventListener('click', go)
+    path.addEventListener('keydown', (event) => { if (event.key === 'Enter') go() })
+    document.getElementById('reload').addEventListener('click', () => frame.contentWindow.location.reload())
+  </script>
+</body>
+</html>
